@@ -9,7 +9,20 @@ const verifyTokenMiddleware = async (req, res, next) => {
 
     try {
         const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
-        req.user = decoded;
+
+        let role = decoded.role;
+        if (!role) {
+            if (decoded.adminId) role = 'admin';
+            else if (decoded.trainerId) role = 'trainer';
+            else if (decoded.studentId) role = 'student';
+        }
+
+        req.user = {
+            ...decoded,
+            role,
+            id: decoded.id || decoded.adminId || decoded.trainerId || decoded.studentId,
+        };
+
         next();
     } catch (error) {
         console.error('Invalid token:', error);

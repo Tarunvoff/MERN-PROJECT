@@ -15,6 +15,9 @@ import Loader from "./components/Loader/Loader";
 import { getAdmin } from "./services/AdminOperations";
 import TrainerDashboard from "./pages/TrainerDashboard/TrainerDashboard";
 import { getTrainer } from "./services/TrainerOperations";
+import StudentDashboard from "./pages/StudentDashboard/StudentDashboard";
+import { getStudentProfile } from "./services/StudentOperations";
+import { clearStudentData } from "./redux/actions/studentActions";
 
 function App() {
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
@@ -38,22 +41,28 @@ function App() {
                         setRole("trainer");
                         dispatch(setAuthState(true, "trainer", response.decoded.trainerId));
                         getTrainer(storedToken, response.decoded.trainerId, dispatch);
-                       
+                    } else if (response.decoded?.studentId) {
+                        setRole("student");
+                        dispatch(setAuthState(true, "student", response.decoded.studentId));
+                        await getStudentProfile(storedToken, dispatch);
                     }
                 } else {
                     dispatch(setAuthState(false));
+                    dispatch(clearStudentData());
                     localStorage.removeItem("Token");
                     setToken(null);
                 }
             } catch (error) {
                 console.error("Token validation failed", error);
                 dispatch(setAuthState(false));
+                dispatch(clearStudentData());
                 localStorage.removeItem("Token");
                 setToken(null);
             }
         } else {
             dispatch(setAuthState(false, null, null));
             setRole(null);
+            dispatch(clearStudentData());
         }
         setLoading(false);
     };
@@ -77,7 +86,8 @@ function App() {
 
   return (
     <div className="App">
-     
+      <Toaster position="top-right" />
+
       {isAuthenticated && role === "admin" ? (
         <>
           <Sidebar />
@@ -92,12 +102,15 @@ function App() {
           </div>
         </>
       ) : isAuthenticated && role === "trainer" ? (
-        <div>
-          <Routes>
-            <Route path="/trainer" element={<TrainerDashboard />} />
-            <Route path="*" element={<Navigate to="/trainer" />} />
-          </Routes>
-        </div>
+        <Routes>
+          <Route path="/trainer" element={<TrainerDashboard />} />
+          <Route path="*" element={<Navigate to="/trainer" />} />
+        </Routes>
+      ) : isAuthenticated && role === "student" ? (
+        <Routes>
+          <Route path="/student" element={<StudentDashboard />} />
+          <Route path="*" element={<Navigate to="/student" />} />
+        </Routes>
       ) : null}
     </div>
   );

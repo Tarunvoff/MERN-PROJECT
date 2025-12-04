@@ -147,6 +147,127 @@
   overflow-y: scroll;
 }
 
+.trainer-dashboard-ai-section {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background-color: #f4f4ff;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(105, 89, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.trainer-dashboard-ai-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.trainer-dashboard-ai-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2f2f65;
+}
+
+.trainer-dashboard-ai-subtitle {
+  font-size: 0.9rem;
+  color: #6b6b9b;
+}
+
+.trainer-dashboard-ai-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: 18rem;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.trainer-dashboard-ai-item {
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(123, 115, 250, 0.15);
+  box-shadow: 0 4px 12px rgba(98, 84, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.trainer-dashboard-ai-item-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.trainer-dashboard-ai-item-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #2d2b4d;
+}
+
+.trainer-dashboard-ai-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.trainer-dashboard-ai-tag {
+  background-color: rgba(111, 88, 255, 0.12);
+  color: #5144e7;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.trainer-dashboard-ai-tag.secondary {
+  background-color: rgba(75, 181, 67, 0.12);
+  color: #2b8c23;
+}
+
+.trainer-dashboard-ai-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #5a5a80;
+}
+
+.trainer-dashboard-ai-assignee {
+  font-size: 0.85rem;
+  color: #3a357d;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+
+.trainer-dashboard-ai-assignee-id {
+  background-color: rgba(58, 53, 125, 0.08);
+  color: #3a357d;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.trainer-dashboard-ai-question-count {
+  font-size: 0.8rem;
+  color: #6b6b9b;
+  font-style: italic;
+}
+
+.trainer-dashboard-ai-empty {
+  font-size: 0.9rem;
+  color: #77759c;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
 .trainer-task-item {
   margin-bottom: 3rem;
   display: flex;

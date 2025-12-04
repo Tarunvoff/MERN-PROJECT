@@ -1,4 +1,4 @@
-import { SET_ADMIN, SET_AUTH_STATE, SET_TRAINER_DATA } from "../types"
+import { SET_ADMIN, SET_AUTH_STATE, SET_TRAINER_DATA, SET_STUDENT_PROFILE, CLEAR_STUDENT_DATA } from "../types"
 
 const initialState = {
     user: null,
@@ -30,6 +30,19 @@ export default function authReducer(state = initialState, action) {
                 ...state,
                 user: action.payload,
             }
+        case SET_STUDENT_PROFILE:
+            return {
+                ...state,
+                user: action.payload,
+            }
+        case CLEAR_STUDENT_DATA:
+            if (state.role === 'student') {
+                return {
+                    ...state,
+                    user: null,
+                }
+            }
+            return state
         default:
             return state
 

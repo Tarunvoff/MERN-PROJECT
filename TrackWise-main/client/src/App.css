@@ -2,13 +2,16 @@
   display: flex;
   flex-direction: row;
   flex: 1;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
+  overflow-y: auto;
+  background-color: #f9fafb;
 }
 
 .main-container {
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 100%;
   flex: 1;
+  min-height: 100vh;
 }

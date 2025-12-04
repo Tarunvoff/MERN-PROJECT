@@ -3,6 +3,115 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const Program = require("../models/programSchema");
 
+const DEFAULT_TRAINER_ID = Number(process.env.DEFAULT_TRAINER_ID) || 1001;
+
+const getNextTrainerId = async () => {
+  const latest = await Trainer.findOne().sort({ trainerId: -1 }).select("trainerId");
+  if (latest?.trainerId) {
+    return latest.trainerId + 1;
+  }
+  return DEFAULT_TRAINER_ID;
+};
+
+const trainerSignup = async (req, res) => {
+  try {
+    const {
+      name,
+      email,
+      password,
+      phone,
+      age,
+      gender,
+      address,
+      specialization = [],
+      skills = [],
+    } = req.body || {};
+
+    if (!name || !email || !password) {
+      return res.status(400).json({ success: false, message: "Name, email, and password are required" });
+    }
+
+    const normalizedEmail = email.toLowerCase();
+
+    const existingTrainer = await Trainer.findOne({ email: normalizedEmail });
+    if (existingTrainer) {
+      return res.status(409).json({ success: false, message: "A trainer with this email already exists" });
+    }
+
+    if (phone) {
+      const phoneExists = await Trainer.findOne({ phone });
+      if (phoneExists) {
+        return res.status(409).json({ success: false, message: "A trainer with this phone already exists" });
+      }
+    }
+
+    const trainerId = await getNextTrainerId();
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const trainer = await Trainer.create({
+      trainerId,
+      name,
+      email: normalizedEmail,
+      password: hashedPassword,
+      phone,
+      age,
+      gender,
+      address,
+      specialization: Array.isArray(specialization) ? specialization : [specialization].filter(Boolean),
+      skills: Array.isArray(skills) ? skills : [skills].filter(Boolean),
+    });
+
+    const token = jwt.sign(
+      { trainerId: trainer._id, email: trainer.email },
+      process.env.JWT_SECRET_KEY,
+      { expiresIn: "2h" }
+    );
+
+    return res.status(201).json({
+      success: true,
+      message: "Trainer account created successfully",
+      token,
+      trainer: {
+        id: trainer._id,
+        trainerId: trainer.trainerId,
+        name: trainer.name,
+        email: trainer.email,
+      },
+    });
+  } catch (error) {
+    console.error("trainerSignup error:", error);
+    return res.status(500).json({ success: false, message: "Unable to create trainer account" });
+  }
+};
+
+const DEFAULT_TRAINER_EMAIL = process.env.DEFAULT_TRAINER_EMAIL || "trainer@trackwise.ai";
+const DEFAULT_TRAINER_PASSWORD = process.env.DEFAULT_TRAINER_PASSWORD || "Trainer@123";
+
+const ensureDefaultTrainer = async () => {
+  let trainer = await Trainer.findOne({ email: DEFAULT_TRAINER_EMAIL });
+
+  if (!trainer) {
+    const hashedPassword = await bcrypt.hash(DEFAULT_TRAINER_PASSWORD, 10);
+
+    trainer = new Trainer({
+      trainerId: await getNextTrainerId(),
+      name: "Default Trainer",
+      email: DEFAULT_TRAINER_EMAIL,
+      password: hashedPassword,
+      age: 30,
+      gender: "Other",
+      address: "123 Default Street",
+      phone: "9999999999",
+      specialization: ["General Mentorship"],
+      skills: ["Coaching"],
+    });
+
+    await trainer.save();
+  }
+
+  return trainer;
+};
+
 
 const getTrainer = async (req, res) => {
   try {
@@ -25,6 +134,8 @@ const getTrainer = async (req, res) => {
 const trainerLogin = async (req, res) => {
 
   try {
+    await ensureDefaultTrainer();
+
     const { email, password } = req.body.formData;
 
 
@@ -59,6 +170,7 @@ const trainerLogin = async (req, res) => {
       trainer: {
         email: trainer.email,
         name: trainer.name,
+        trainerId: trainer.trainerId,
       }
     });
   } catch (error) {
@@ -235,4 +347,12 @@ const resetPassword = async (req, res) => {
 
 
 
-module.exports = { markAttendance, trainerLogin, getTrainer, getTrainerData, markTaskCompleted, resetPassword };
+module.exports = {
+  trainerSignup,
+  markAttendance,
+  trainerLogin,
+  getTrainer,
+  getTrainerData,
+  markTaskCompleted,
+  resetPassword,
+};

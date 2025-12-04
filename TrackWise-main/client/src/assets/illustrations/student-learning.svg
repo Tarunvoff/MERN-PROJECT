@@ -1,0 +1,31 @@
+<svg width="400" height="320" viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="400" y2="320" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA" />
+      <stop offset="1" stop-color="#A855F7" />
+    </linearGradient>
+    <linearGradient id="deskGradient" x1="80" y1="220" x2="320" y2="260" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E40AF" />
+      <stop offset="1" stop-color="#3B82F6" />
+    </linearGradient>
+    <linearGradient id="bookGradient" x1="120" y1="150" x2="280" y2="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F97316" />
+      <stop offset="1" stop-color="#FBBF24" />
+    </linearGradient>
+  </defs>
+  <rect x="20" y="40" width="360" height="240" rx="32" fill="url(#bgGradient)" opacity="0.15" />
+  <path d="M90 240C90 213.49 111.49 192 138 192H262C288.51 192 310 213.49 310 240H90Z" fill="#EEF2FF" />
+  <circle cx="200" cy="130" r="54" fill="#F3F4FF" stroke="#4338CA" stroke-width="4" />
+  <path d="M200 88C220 88 236 104 236 124C236 144 220 160 200 160C180 160 164 144 164 124C164 104 180 88 200 88Z" fill="#4338CA" opacity="0.12" />
+  <rect x="110" y="208" width="180" height="32" rx="12" fill="url(#deskGradient)" />
+  <path d="M140 210H260C268.837 210 276 217.163 276 226V240H124V226C124 217.163 131.163 210 140 210Z" fill="#1E3A8A" opacity="0.1" />
+  <rect x="128" y="148" width="144" height="48" rx="14" fill="url(#bookGradient)" />
+  <rect x="138" y="156" width="60" height="32" rx="10" fill="#FEF3C7" />
+  <rect x="202" y="156" width="60" height="32" rx="10" fill="#FDE68A" />
+  <path d="M182 122C182 113.163 189.163 106 198 106H202C210.837 106 218 113.163 218 122V138H182V122Z" fill="#4338CA" opacity="0.6" />
+  <path d="M170 232H230C237.732 232 244 238.268 244 246V248H156V246C156 238.268 162.268 232 170 232Z" fill="#312E81" opacity="0.35" />
+  <circle cx="176" cy="128" r="6" fill="#4338CA" opacity="0.8" />
+  <circle cx="224" cy="128" r="6" fill="#4338CA" opacity="0.8" />
+  <path d="M188 142C192.418 148 207.582 148 212 142" stroke="#4338CA" stroke-width="4" stroke-linecap="round" />
+  <path d="M98 254H302" stroke="#C7D2FE" stroke-width="10" stroke-linecap="round" opacity="0.6" />
+</svg>

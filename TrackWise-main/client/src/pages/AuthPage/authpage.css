@@ -60,6 +60,10 @@
   background: linear-gradient(to bottom, #ff66b2, #ff3385);
 }
 
+.authpage-left.student-bg {
+  background: linear-gradient(to bottom, #38bdf8, #2563eb);
+}
+
 .authpage-left-title {
   font-size: 2.5rem;
   font-weight: 1000;
@@ -73,7 +77,8 @@
 }
 
 .authpage-left-trainer-top,
-.authpage-left-admin-top {
+.authpage-left-admin-top,
+.authpage-left-student-top {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -114,7 +119,8 @@
 }
 
 .trainer-switch-button,
-.admin-switch-button {
+.admin-switch-button,
+.student-switch-button {
   width: 7rem;
   height: 2rem;
   border-radius: 45px;
@@ -137,13 +143,19 @@
   color: white;
 }
 
+.student-switch-button.active {
+  background: linear-gradient(to bottom, #38bdf8, #2563eb);
+  color: white;
+}
+
 .trainer-switch-button:hover,
 .admin-switch-button:hover {
   transform: scale(1.05);
 }
 
 .trainer-illus-active,
-.admin-illus-active {
+.admin-illus-active,
+.student-illus-active {
   animation: fadeIn 1s ease-out;
   opacity: 0;
   transform: scale(0.95);
@@ -155,6 +167,11 @@
 }
 
 .admin-illus-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.student-illus-active {
   opacity: 1;
   transform: scale(1);
 }
@@ -179,6 +196,83 @@
   padding: 2rem;
   align-items: center;
   justify-content: space-evenly;
+}
+
+.auth-card-tabs {
+  display: flex;
+  width: 100%;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.auth-tab-button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  background: #f3f4f6;
+  color: #1f2937;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.auth-tab-button.active {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.25);
+}
+
+.auth-tab-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(59, 130, 246, 0.18);
+}
+
+.auth-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.auth-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.auth-form-field span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.auth-form-field input,
+.auth-form-field select {
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  padding: 0.65rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-form-field input:focus,
+.auth-form-field select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+.auth-form-field.address {
+  grid-column: 1 / -1;
 }
 
 .authpage-right-trainer-header {

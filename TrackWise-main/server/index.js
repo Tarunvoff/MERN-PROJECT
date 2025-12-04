@@ -7,8 +7,7 @@ const dotenv = require("dotenv").config()
 const PORT = 7000
 
 app.use(cors({
-    origin: ["http://localhost:5173", "https://trackwise-f6ga.onrender.com"],
-    credentials: true
+    origin: "*"
 }))
 
 app.use(express.json())
@@ -18,10 +17,14 @@ connectToDB()
 const tokenRoutes = require("./routes/tokenRoutes")
 const adminRoutes = require("./routes/adminRoutes")
 const trainerRoutes = require("./routes/trainerRoutes")
+const studentRoutes = require("./routes/studentRoutes")
+const aiRoutes = require("./routes/aiRoutes")
 
 app.use("/api/admin", adminRoutes)
 app.use("/api/token", tokenRoutes)
 app.use("/api/trainer", trainerRoutes)
+app.use("/api/student", studentRoutes)
+app.use("/api/ai", aiRoutes)
 
 
 app.listen(PORT, () => {

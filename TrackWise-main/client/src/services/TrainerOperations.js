@@ -5,12 +5,15 @@ import store from "../redux/store";
 
 const getIP = () => {
     const states = store.getState();
-    const ip = states.auth.IP;
-    console.log(ip);
-    return ip;
+    return states.auth.IP;
 };
 
 const API_URL = `${getIP()}/api/trainer`;
+
+export const trainerSignup = async (payload) => {
+    const response = await axios.post(`${API_URL}/trainer-signup`, payload);
+    return response.data;
+};
 
 export const getTrainer = (token, trainerId, dispatch) => {
     console.log("getting trainer");
@@ -36,16 +39,11 @@ export const getTrainer = (token, trainerId, dispatch) => {
     fetchTrainerData();
 };
 
-export const handleTrainerLogin = async (token, formData) => {
+export const handleTrainerLogin = async (formData) => {
     try {
         const response = await axios.post(
             `${API_URL}/trainer-login`,
-            { formData },
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-            }
+            { formData }
         );
 
         return response.data;

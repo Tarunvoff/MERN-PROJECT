@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import "./trainerdashboard.css";
 import { useDispatch, useSelector } from "react-redux";
 import { handleGetTrainerData, handleMarkAsComplete, markAttendance, resetPasswordHandle } from "../../services/TrainerOperations";
@@ -6,6 +6,8 @@ import { Calendar, Clock, Save, AlertCircle, CheckCheck, Check, X, User, LogOut,
 import { showToast } from "../../hooks/useToast";
 import CustomCalendar from "../../components/Calendar/CustomCalendar";
 import TrainerProfile from "../../components/TrainerProfile/TrainerProfile";
+import TrainerTaskGenerator from "../../components/TrainerTaskGenerator/TrainerTaskGenerator";
+import { fetchTrainerAITasks } from "../../services/AIOperations";
 
 export default function TrainerDashboard() {
     const dispatch = useDispatch();
@@ -25,6 +27,8 @@ export default function TrainerDashboard() {
     const [confirmPassword, setConfirmPassword] = useState("");
     const [oldPassword, setOldPassword] = useState("");
     const [isAbsent, setIsAbsent] = useState(false);
+    const [aiTasks, setAiTasks] = useState([]);
+    const [aiTasksLoading, setAiTasksLoading] = useState(false);
 
 
     useEffect(() => {
@@ -95,6 +99,32 @@ export default function TrainerDashboard() {
     }, [currentTrainer]);
 
 
+
+    const loadAITasks = useCallback(async () => {
+        if (!token) {
+            setAiTasks([]);
+            return;
+        }
+
+        try {
+            setAiTasksLoading(true);
+            const response = await fetchTrainerAITasks(token);
+            if (response?.success && Array.isArray(response.tasks)) {
+                setAiTasks(response.tasks);
+            } else {
+                setAiTasks([]);
+            }
+        } catch (error) {
+            console.error("fetchTrainerAITasks error:", error);
+            setAiTasks([]);
+        } finally {
+            setAiTasksLoading(false);
+        }
+    }, [token]);
+
+    useEffect(() => {
+        loadAITasks();
+    }, [loadAITasks]);
 
     const handleSearchChange = (e) => {
         setSearchQuery(e.target.value);
@@ -283,22 +313,28 @@ export default function TrainerDashboard() {
                         <div
                             style={{
                                 display: "flex",
-                                justifyContent: "center",
+                                justifyContent: "flex-end",
                                 alignItems: "center",
-                                padding: "0.5rem",
-                                borderRadius: "20000px",
-                                width: "3rem",
-                                height: "3rem",
-
-
+                                gap: "1rem",
+                                padding: "0.5rem 0",
                             }}
                         >
-                            {/* <Calendar onClick={() => {
-                                setIsShowCalendar(true)
-                            }} size={"1.5rem"} color="green" /> */}
-                            <BookOpenCheck style={{
-                                marginBottom: "1.5rem"
-                            }} />
+                            <TrainerTaskGenerator onTaskSaved={loadAITasks} />
+                            <div
+                                style={{
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                    padding: "0.5rem",
+                                    borderRadius: "20000px",
+                                    width: "3rem",
+                                    height: "3rem",
+                                }}
+                            >
+                                <BookOpenCheck style={{
+                                    marginBottom: "1.5rem"
+                                }} />
+                            </div>
                         </div>
                     </div>
                     <div className="top-bottom">
@@ -388,6 +424,54 @@ export default function TrainerDashboard() {
                         ) : (
                             <div>No tasks available</div>
                         )}
+                    </div>
+                    <div className="trainer-dashboard-ai-section">
+                        <div className="trainer-dashboard-ai-header">
+                            <span className="trainer-dashboard-ai-title">AI Generated Tasks</span>
+                            <span className="trainer-dashboard-ai-subtitle">Automatically saved from the AI Task Generator</span>
+                        </div>
+                        <div className="trainer-dashboard-ai-list">
+                            {aiTasksLoading ? (
+                                <div className="trainer-dashboard-ai-empty">Loading AI tasks...</div>
+                            ) : aiTasks?.length ? (
+                                aiTasks.map((task) => (
+                                    <div key={task._id || task.taskId} className="trainer-dashboard-ai-item">
+                                        <div className="trainer-dashboard-ai-item-header">
+                                            <div className="trainer-dashboard-ai-item-title">{task.title}</div>
+                                            <div className="trainer-dashboard-ai-tags">
+                                                {task.difficulty && <span className="trainer-dashboard-ai-tag">{task.difficulty}</span>}
+                                                {task.type && <span className="trainer-dashboard-ai-tag secondary">{task.type}</span>}
+                                            </div>
+                                        </div>
+                                        <div className="trainer-dashboard-ai-meta">
+                                            <span>{task.topic}</span>
+                                            {task.createdAt && (
+                                                <span>{new Date(task.createdAt).toLocaleString()}</span>
+                                            )}
+                                        </div>
+                                        {task.metadata?.assignedStudent && (
+                                            <div className="trainer-dashboard-ai-assignee">
+                                                Assigned to {task.metadata.assignedStudent.name}
+                                                {task.metadata.assignedStudent.studentId && (
+                                                    <span className="trainer-dashboard-ai-assignee-id">
+                                                        #{task.metadata.assignedStudent.studentId}
+                                                    </span>
+                                                )}
+                                            </div>
+                                        )}
+                                        {Array.isArray(task.questions) && task.questions.length > 0 && (
+                                            <div className="trainer-dashboard-ai-question-count">
+                                                {task.questions.length} question{task.questions.length > 1 ? "s" : ""}
+                                            </div>
+                                        )}
+                                    </div>
+                                ))
+                            ) : (
+                                <div className="trainer-dashboard-ai-empty">
+                                    No AI tasks yet. Generate and save a task to see it here.
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>
