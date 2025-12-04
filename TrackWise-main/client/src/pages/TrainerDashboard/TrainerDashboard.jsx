@@ -8,6 +8,7 @@ import CustomCalendar from "../../components/Calendar/CustomCalendar";
 import TrainerProfile from "../../components/TrainerProfile/TrainerProfile";
 import TrainerTaskGenerator from "../../components/TrainerTaskGenerator/TrainerTaskGenerator";
 import { fetchTrainerAITasks } from "../../services/AIOperations";
+import ProgramChat from "../../components/ProgramChat/ProgramChat";
 
 export default function TrainerDashboard() {
     const dispatch = useDispatch();
@@ -476,8 +477,6 @@ export default function TrainerDashboard() {
                 </div>
             </div>
             <div className="trainer-dashboard-container-right">
-
-
                 <div className="trainer-dashboard-right-bottom">
                     <div style={{
                         display: 'flex',
@@ -547,6 +546,9 @@ export default function TrainerDashboard() {
                             </div>
                         </>
                     )}
+                </div>
+                <div className="trainer-dashboard-chat-card">
+                    <ProgramChat token={token} role="trainer" />
                 </div>
                 <div className="trainer-dashboard-right-top">
                     <input

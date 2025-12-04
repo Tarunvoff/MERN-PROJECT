@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import StudentAITutor from "../../components/StudentAITutor/StudentAITutor";
 import StudentDashboardAssignments from "../../components/StudentDashboardAssignments/StudentDashboardAssignments";
+import ProgramChat from "../../components/ProgramChat/ProgramChat";
 import "./studentdashboard.css";
 import {
   getStudentAssignments,
@@ -26,7 +27,9 @@ import {
   setStudentLoading,
   setStudentPrograms,
   setStudentProfile,
+  setStudentAssignments,
 } from "../../redux/actions/studentActions";
+import { setAuthState } from "../../redux/actions/authActions";
 import { showToast } from "../../hooks/useToast";
 
 const formatDate = (value) => {
@@ -101,6 +104,7 @@ const HERO_HIGHLIGHTS = [
 const DASHBOARD_TABS = [
   { key: "assignments", label: "Assignments" },
   { key: "programs", label: "Programs" },
+  { key: "chat", label: "Program Chat" },
   { key: "tutor", label: "AI Tutor" },
 ];
 
@@ -208,6 +212,15 @@ export default function StudentDashboard() {
   const handleRefresh = () => {
     if (loading) return;
     loadStudentData();
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("Token");
+    dispatch(setAuthState(false, null, null));
+    dispatch(setStudentProfile(null));
+    dispatch(setStudentPrograms([]));
+    dispatch(setStudentAssignments([]));
+    window.location.href = "/login";
   };
 
   const handleEnroll = async (programId) => {
@@ -544,12 +557,26 @@ export default function StudentDashboard() {
     </section>
   );
 
+  const renderChatPanel = () => (
+    <section className="student-dashboard__panel student-dashboard__panel--chat">
+      <div className="student-dashboard__panel-header">
+        <div>
+          <h2>Cohort Chat</h2>
+          <p>Collaborate with your trainer and fellow learners.</p>
+        </div>
+      </div>
+      <ProgramChat token={token} role="student" />
+    </section>
+  );
+
   const renderTabContent = () => {
     switch (activeTab) {
       case "assignments":
         return renderAssignmentsPanel();
       case "programs":
         return renderProgramsPanel();
+      case "chat":
+        return renderChatPanel();
       case "tutor":
         return renderTutorPanel();
       default:
@@ -579,13 +606,18 @@ export default function StudentDashboard() {
               <span>{pendingAssignments.length} Pending Assignments</span>
               <span>{averageScoreLabel} Recent Score</span>
             </div>
-            <button
-              type="button"
-              className="student-dashboard__cta"
-              onClick={() => setActiveTab("programs")}
-            >
-              Explore Programs
-            </button>
+            <div className="student-dashboard__hero-actions">
+              <button
+                type="button"
+                className="student-dashboard__cta"
+                onClick={() => setActiveTab("programs")}
+              >
+                Explore Programs
+              </button>
+              <button type="button" className="student-dashboard__logout" onClick={handleLogout}>
+                Log out
+              </button>
+            </div>
           </div>
           <div className="student-dashboard__hero-highlights">
             {HERO_HIGHLIGHTS.map((item) => (
