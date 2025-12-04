@@ -114,14 +114,21 @@ const adminSignin = async (req, res) => {
 
 const addTrainer = async (req, res) => {
     try {
-        const { name,email, phone, age, gender, specialization, skills, address } = req.body;
+        const { name, email, phone, age, gender, specialization, skills, address, password } = req.body;
 
 
-        if (!name || !email || !phone || !age || !gender || !specialization || !address || !skills) {
+        if (!name || !email || !phone || !age || !gender || !specialization || !address || !skills || !password) {
             console.log("Validation failed: Missing required fields.");
             return res.status(400).json({
                 success: false,
                 message: "All fields are required."
+            });
+        }
+
+        if (String(password).length < 8) {
+            return res.status(400).json({
+                success: false,
+                message: "Temporary password must be at least 8 characters long."
             });
         }
 
@@ -154,7 +161,7 @@ const addTrainer = async (req, res) => {
         const trainerId = counter.sequence_value;
 
 
-        const hashedPassword = await bcrypt.hash(phone, 10);
+        const hashedPassword = await bcrypt.hash(password, 10);
 
 
         const trainer = await Trainer.create({
@@ -186,6 +193,7 @@ const addTrainer = async (req, res) => {
                 address: trainer.address,
                 email:trainer.email
             },
+            tempPassword: password,
         });
     } catch (error) {
         console.error("Error adding trainer:", error);
