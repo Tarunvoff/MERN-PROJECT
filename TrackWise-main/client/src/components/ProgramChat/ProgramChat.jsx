@@ -31,14 +31,14 @@ export default function ProgramChat({ token, role = "student" }) {
   }, [rooms, selectedProgramId]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ behavior: "instant" });
   }, [messages]);
 
-  const handleSend = useCallback(async () => {
+  const handleSend = useCallback(() => {
     if (!draft.trim()) return;
     const pending = draft;
     setDraft("");
-    await sendMessage(pending);
+    sendMessage(pending);
   }, [draft, sendMessage]);
 
   const composerDisabled = !selectedProgramId || messagesLoading;
